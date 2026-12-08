@@ -1,0 +1,5 @@
+
+/* the host's last words after the video: a fixed-height line, so nothing below it jumps */
+.ending-host{display:flex;align-items:center;justify-content:center;gap:.4rem;min-height:3.25rem;width:100%;max-width:38rem;margin:0 auto;font-size:.875rem;line-height:1.35;color:var(--ending-host,#f3d99b)}
+.ending-host p{flex:1 1 auto}
+.ending-host .ctl{flex:0 0 auto}

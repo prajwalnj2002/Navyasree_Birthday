@@ -1,0 +1,71 @@
+{
+  "backgroundVideo": "video/Navya B and W.mp4",
+  "music": "music/The Rose (Instrumental).mp3",
+  "cinematicVideo": "video/Navya cinematic 4k .mp4",
+  "originalModel": "models/navyasree-doll.glb",
+  "hostModel": "models/navyasree-doll-web.glb",
+  "growingGroups": [
+    { "title": "Little Explorer", "text": "Curiosity, colour and open skies.", "files": ["Navya childu.jpg", "Navya paint.jpg", "Navya ground.jpg"] },
+    { "title": "Finding Her Spark", "text": "Quiet moments and growing confidence.", "files": ["Navya sitting.jpg", "Navya looks.jpg", "Navya lamp.jpg", "Navya dslr.JPG"] },
+    { "title": "Coming Into Her Own", "text": "Grace, colour and a confidence all her own.", "files": ["Navya blue saree clg.jpg", "Navya hot red.jpg"] }
+  ],
+  "photos": {
+    "childhood": [
+      ["Navya baby girl.jpg", "Where every beautiful story begins"],
+      ["Navya baby with parents.jpg", "Held close, loved always"],
+      ["Navya smile.jpg", "A smile that lights up the day"]
+    ],
+    "school": [
+      ["Navya childu.jpg", "Curious little days"],
+      ["Navya paint.jpg", "Adding colour to every page"],
+      ["Navya ground.jpg", "Open grounds, open possibilities"],
+      ["Navya sitting.jpg", "A quiet moment to remember"],
+      ["Navya looks.jpg", "Growing in confidence"],
+      ["Navya lamp.jpg", "A warm light of her own"],
+      ["Navya dslr.JPG", "Moments worth framing"],
+      ["Navya blue saree clg.jpg", "Grace along the way"],
+      ["Navya hot red.jpg", "Bold, bright and growing"]
+    ],
+    "portraits": [
+      ["Navya blue saree.jpg", "Elegance in blue"],
+      ["Navya colors.jpg", "Full of colour"],
+      ["Navya asia.jpg", "Quiet confidence"],
+      ["Navya clg red.jpg", "Radiant in red"],
+      ["Navya kulli.jpg", "Simply herself"],
+      ["Navya muddhu baby.jpg", "Pure sweetness"],
+      ["Navya trip 2.jpg", "A day to keep"],
+      ["Navya asia 3.jpg", "Effortless grace"],
+      ["Navya clg red2.jpg", "A bright moment"]
+    ],
+    "reference": [
+      ["Navya white.jpg", "Soft and serene"],
+      ["Navya pink saree.jpg", "Graceful in pink"],
+      ["Navya shy.jpg", "A gentle moment"],
+      ["Navya asia 2.jpg", "Calm and composed"],
+      ["Navya heart.jpg", "All heart"],
+      ["Navya red kiss.jpg", "Playful and cheerful"],
+      ["Navya trip 5.jpg", "Out and about"],
+      ["Navya trip 6.jpg", "Carefree days"]
+    ],
+    "celebrations": [
+      ["Navya haldi.jpg", "Golden haldi joy"],
+      ["Navya saree.jpg", "Dressed for the occasion"],
+      ["Navya blue.jpg", "A festive shade of blue"],
+      ["Navya clg.jpg", "Days worth celebrating"],
+      ["Navya last.png", "Here is to you, Navyasree"]
+    ],
+    "travel": [
+      ["Navya river.jpg", "By the water"],
+      ["Navya butterfly.jpg", "Light as a butterfly"],
+      ["Navya trip1.jpg", "The journey begins"],
+      ["Navya trip3.jpg", "Somewhere new"],
+      ["Navya trip4.jpg", "Collecting memories"],
+      ["Navya trip 7.jpg", "One more adventure"],
+      ["Navya pinky.jpg", "A splash of pink"],
+      ["Navya night pink.jpg", "Evening glow"],
+      ["Navya night red.jpg", "City lights"],
+      ["Navya yellow night.jpg", "Golden evening"],
+      ["Navya yellow night 2.jpg", "Under warm lights"]
+    ]
+  }
+}
