@@ -135,6 +135,9 @@ button:focus-visible, input:focus-visible, .rail:focus-visible { outline: 2px so
 .speech-bar { position: fixed; inset-inline: .6rem; bottom: max(.6rem, env(safe-area-inset-bottom)); z-index: 30; pointer-events: none; }
 
 /* ---------- cinematic surprise ---------- */
+/* The surprise is the last section, so the page cannot scroll past its end. It is sized to the tallest the phone's screen can be (browser bars hidden), so it always fills the screen and the previous scene never stays showing above it. It also settles flush with the top when a scroll comes to rest near it, instead of stopping half-way across the join. */
+#surprise { min-height: 100svh; min-height: 100lvh; scroll-snap-align: start; }
+html { scroll-snap-type: y proximity; }
 .cine-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .7rem; min-height: 3.75rem; max-width: 100%; padding: .9rem 1.6rem; border-radius: 999px; border: 2px solid #e8c37a; color: #fff1cc; font-family: var(--font-display); font-weight: 600; font-size: clamp(.95rem, 3.9vw, 1.35rem); letter-spacing: .09em; background: linear-gradient(135deg, #8d0a26, #4b0413 55%, #7c0b22); animation: pulse-gold 2.6s ease-in-out infinite; }
 @keyframes pulse-gold { 0%, 100% { box-shadow: 0 0 14px rgba(232, 195, 122, .45), 0 0 40px rgba(163, 17, 47, .5); } 50% { box-shadow: 0 0 28px rgba(251, 231, 184, .85), 0 0 80px rgba(200, 25, 60, .75); } }
 .cine-sweep { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
