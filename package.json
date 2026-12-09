@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "check-assets": "node scripts/check-assets.mjs",
+    "check-media": "node scripts/check-cloudinary.mjs",
+    "sync-versions": "node scripts/sync-cloudinary-versions.mjs",
     "prebuild": "node scripts/check-assets.mjs --warn",
     "build": "next build",
     "start": "next start",

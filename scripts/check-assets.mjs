@@ -1,11 +1,11 @@
-// Verifies every photo, video, music and model path with EXACT (case-sensitive) names, as Vercel's Linux servers require.
+// Verifies the files that ship inside the site (music, 3D model, host voice clips) with EXACT (case-sensitive) names,
+// as Vercel's Linux servers require. Photos and videos live in Cloudinary: check those with `npm run check-media`.
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, dirname, basename } from "node:path";
 
 const warnOnly = process.argv.includes("--warn");
 const m = JSON.parse(readFileSync(new URL("../src/data/manifest.json", import.meta.url), "utf8"));
-const wanted = [m.music, m.backgroundVideo, m.cinematicVideo, m.originalModel, m.hostModel,
-  ...Object.entries(m.photos).flatMap(([c, list]) => list.map(([f]) => `images/${c}/${f}`))];
+const wanted = [m.music, m.hostModel];
 
 let problems = 0;
 for (const rel of wanted) {

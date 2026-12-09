@@ -1,4 +1,5 @@
-﻿public/images/
+# Photos and videos are delivered from Cloudinary.
+# public/music, public/audio and public/models MUST be deployed: the site plays them from its own domain.
+public/images/
 public/video/
-public/music/
-public/audio/
+public/models/navyasree-doll.glb

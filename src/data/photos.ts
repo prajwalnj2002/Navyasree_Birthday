@@ -1,6 +1,5 @@
-
 import manifest from "./manifest.json";
-import { privateMediaUrl } from "@/lib/assets";
+import { photoUrl } from "@/lib/assets";
 
 export type Category = keyof typeof manifest.photos;
 
@@ -16,7 +15,7 @@ export function getPhotos(category: Category): Photo[] {
     ([file, caption]) => ({
       file,
       caption,
-      src: privateMediaUrl(`images/${category}/${file}`),
+      src: photoUrl(category, file),
       alt: `Navyasree — ${caption}`,
     })
   );
