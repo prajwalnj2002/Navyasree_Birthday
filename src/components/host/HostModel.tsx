@@ -12,8 +12,8 @@ import { armTarget, SCRIPT, walkingArm, type Gesture } from "./gestures";
 
 export type Framing = "full" | "centre" | "corner";
 /** visible height range of the model for each camera framing, the half-width that must always fit, and the horizontal aim */
-// widths allow for the outstretched right hand, which reaches about 0.48 to his side
-const FRAMES: Record<Framing, [number, number, number, number]> = { full: [-0.065, 1.23, 0.4, -0.12], centre: [-0.065, 1.23, 0.53, -0.04], corner: [0.52, 1.21, 0.39, -0.14] };
+// he is always centred in his window (aim 0), so the half-width must hold the outstretched right hand, which reaches about 0.48 to his side
+const FRAMES: Record<Framing, [number, number, number, number]> = { full: [-0.065, 1.23, 0.5, 0], centre: [-0.065, 1.23, 0.53, 0], corner: [0.52, 1.21, 0.5, 0] };
 const ENTRANCE_SECONDS = 2.8;
 const ENTRANCE_DISTANCE = 0.72;
 const STEP = 0.24;
@@ -80,8 +80,6 @@ export default function HostModel({ state, framing, calm, look, entrance }: Host
   }, [actions, state]);
 
   const view = useRef<{ x: number; y: number; z: number } | null>(null);
-  /** whether the right arm was out on the previous frame: only then does the camera slide sideways to keep the hand in the picture */
-  const armOut = useRef(false);
   const aims = useMemo(() => {
     const half = Math.tan(((camera as THREE.PerspectiveCamera).fov * Math.PI) / 360);
     return Object.fromEntries(Object.entries(FRAMES).map(([key, [bottom, top, halfWidth, x]]) =>
@@ -103,8 +101,7 @@ export default function HostModel({ state, framing, calm, look, entrance }: Host
     const aim = aims[walking.current ? "full" : framing];
     const v = (view.current ??= { ...aim });
     const glide = calm ? 1 : 1 - Math.exp(-dt * 2.4);
-    // at rest he is centred in his window; the framing's sideways offset is used only while the arm is out
-    v.x += ((armOut.current ? aim.x : 0) - v.x) * (calm ? 1 - Math.exp(-dt * 2.4) : glide);
+    v.x += (aim.x - v.x) * glide;
     v.y += (aim.y - v.y) * glide;
     v.z += (aim.z - v.z) * glide;
     camera.position.set(v.x, v.y, v.z);
@@ -170,7 +167,6 @@ export default function HostModel({ state, framing, calm, look, entrance }: Host
       if (target) a.mesh = target.mesh;
       const raised = ForearmR.quaternion.angleTo(rest) + UpperArmR.quaternion.angleTo(rest);
       out = raised > 0.16;
-      armOut.current = out;
       rig.rest.forEach((o) => { o.visible = !out; });
       for (const key of ARM_MESHES) rig.arm[key].visible = out && (key === "ArmGesture" || key === a.mesh);
       HandR.scale.setScalar(Math.min(1, 0.6 + raised * 0.5));
