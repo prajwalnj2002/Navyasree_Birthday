@@ -213,6 +213,8 @@ button:focus-visible, input:focus-visible, .rail:focus-visible { outline: 2px so
 /* on narrow screens he stands above the subtitles and host controls, so his legs stay in view */
 @media (max-width: 1023px) { .host-stage.pos-stage { height: 36svh; bottom: 8.8rem; } }
 @media (max-width: 1023px) { .host-stage.pos-corner { width: 7rem; height: 7.6rem; bottom: 9.5rem; } }
+/* closing screen on phones: his small window sits at the bottom-left, so the page ends above it and the form is never covered */
+@media (max-width: 1023px) { body:has(.host-stage[data-ending="true"]) .ending-page { padding-bottom: 9rem; } }
 @media (max-height: 700px) and (max-width: 1023px) {
   /* short phones: lift the host clear of the subtitles and give him the cake's space */
   .host-stage.pos-stage { height: 27svh; }
