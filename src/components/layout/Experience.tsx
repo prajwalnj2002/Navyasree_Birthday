@@ -40,6 +40,9 @@ export default function Experience() {
   const greeted = useRef(false);
   const where = useRef(active);
   where.current = active;
+  /** the scene whose narration is due but has not really started yet (for instance because the browser refused sound) */
+  const due = useRef<SceneId | null>(null);
+  const cinemaOn = useRef(false);
   const mobile = useIsMobile();
   const calm = useCalm();
   const s = useSpeech();
@@ -65,11 +68,21 @@ export default function Experience() {
       if (now.status !== "idle" && !belongs) speech.stop();
       if (active !== "welcome") greeted.current = true; // she moved on: the greeting is over or passed
       if (!cfg.speech.length || announced.current.has(active)) return;
-      announced.current.add(active);
-      speech.enqueue(cfg.speech);
+      // already under way, or paused by the visitor: it counts as given and is never queued a second time
+      if (belongs && now.status !== "idle" && now.status !== "blocked") { announced.current.add(active); return; }
+      due.current = active; // counts as given only once it is really playing, so a refused or failed start is tried again
+      if (belongs && now.status === "blocked") speech.toggle();
+      else speech.enqueue(cfg.speech);
     }, 900);
     return () => clearTimeout(t);
   }, [active, cinema, round]);
+
+  // a scene's narration counts as given once it is really playing
+  useEffect(() => {
+    if (s.status !== "playing" || !s.clip || !sceneById[where.current].speech.includes(s.clip)) return;
+    announced.current.add(where.current);
+    if (due.current === where.current) due.current = null;
+  }, [s.status, s.clip]);
 
   // The page opens at the beginning, and the music is asked to start straight away.
   useEffect(() => {
@@ -98,8 +111,13 @@ export default function Experience() {
   useEffect(() => {
     const touch = () => { audio.unlock(); speech.prime(); };
     // runs after the page's own click handlers, so a button that already dealt with the host is respected
-    const resume = () => { if (speech.get().status === "blocked") speech.toggle(); };
-    const early = ["pointerup", "keyup"] as const, late = ["click", "keyup"] as const;
+    const resume = () => {
+      const st = speech.get().status;
+      if (st === "blocked") speech.toggle();
+      // narration that was due on this scene but never started: the first deliberate tap lets it begin
+      else if (st === "idle" && !cinemaOn.current && due.current && due.current === where.current && !announced.current.has(due.current)) speech.play(sceneById[due.current].speech);
+    };
+    const early = ["pointerup", "touchend", "keyup"] as const, late = ["click", "keyup"] as const;
     early.forEach((e) => window.addEventListener(e, touch));
     late.forEach((e) => window.addEventListener(e, resume));
     return () => { early.forEach((e) => window.removeEventListener(e, touch)); late.forEach((e) => window.removeEventListener(e, resume)); };
@@ -120,6 +138,7 @@ export default function Experience() {
     speech.reset();
     audio.restart(); // inside the visitor's click
     announced.current.clear();
+    due.current = null;
     greeted.current = false;
     setCinema(false);
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -129,6 +148,7 @@ export default function Experience() {
 
   const density = mobile ? 0.5 : 1;
   const cfg = sceneById[active];
+  cinemaOn.current = cinema;
   return (
     <MotionConfig reducedMotion="user">
       <BackgroundVideo scene={active} suspended={cinema} />

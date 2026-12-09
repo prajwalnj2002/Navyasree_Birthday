@@ -85,7 +85,9 @@ function start(id: ClipId) {
   // synchronous when cached, so the call stays inside the user's tap (iOS Safari)
   if (ready) return run(id, ready);
   set({ clip: id, status: "loading", sentences: [], sentence: 0 });
-  return loaders[id]().then((clip) => { cache[id] = clip; if (mine === token) run(id, clip); })
+  // one quiet retry: a chunk that failed on a weak mobile connection must not cost the chapter its narration
+  const fetchClip = () => loaders[id]().catch(() => new Promise<Clip>((resolve) => setTimeout(resolve, 800)).then(() => loaders[id]()));
+  return fetchClip().then((clip) => { cache[id] = clip; if (mine === token) run(id, clip); })
     .catch(() => { if (mine === token) { held = false; set({ status: "idle" }); } });
 }
 
