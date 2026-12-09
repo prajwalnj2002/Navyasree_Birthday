@@ -45,9 +45,13 @@ export default function HostStage({ scene, hidden, ending = false, onReady: anno
   useEffect(() => {
     const move = (e: PointerEvent) => { look.current = { x: (e.clientX / window.innerWidth) * 2 - 1, y: (e.clientY / window.innerHeight) * 2 - 1 }; };
     const vis = () => setTab(!document.hidden);
+    // a lifted finger leaves no pointer to follow, so his head returns to centre (a mouse keeps tracking)
+    const release = (e: PointerEvent) => { if (e.pointerType !== "mouse") look.current = { x: 0, y: 0 }; };
     window.addEventListener("pointermove", move, { passive: true });
+    window.addEventListener("pointerup", release, { passive: true });
+    window.addEventListener("pointercancel", release, { passive: true });
     document.addEventListener("visibilitychange", vis);
-    return () => { window.removeEventListener("pointermove", move); document.removeEventListener("visibilitychange", vis); };
+    return () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", release); window.removeEventListener("pointercancel", release); document.removeEventListener("visibilitychange", vis); };
   }, []);
 
   const onReady = useCallback(() => setReady(true), []);

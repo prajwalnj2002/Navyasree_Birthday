@@ -61,10 +61,9 @@ export function poseFor(state: HostState, i: PoseInput): Pose {
     }
     case "talking": p.smile = Math.max(p.smile, 0.25); break;
     case "presenting": {
-      // turn the body and eyes towards the content (left of the host), then back to the visitor
+      // his body stays square to the visitor; only a slight glance towards the content (left of the host)
       const toward = i.speaking && i.sentence % 3 === 1 ? 1 : 0.3;
-      p.yaw = -0.2 * toward;
-      b.Neck[1] -= 0.1 * toward; b.Head[1] -= 0.13 * toward; b.Head[0] -= 0.025 * toward;
+      b.Neck[1] -= 0.03 * toward; b.Head[1] -= 0.04 * toward; b.Head[0] -= 0.025 * toward;
       b.ShoulderL[2] += 0.05 * toward * k;
       p.smile = 0.35;
       break;

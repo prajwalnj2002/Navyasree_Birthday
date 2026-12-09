@@ -19,6 +19,8 @@ const ENTRANCE_DISTANCE = 0.72;
 const STEP = 0.24;
 /** half the width of his body in mid-stride, kept clear of the picture edge */
 const BODY_CLEARANCE = 0.3;
+/** The model is built with a slight turn (about 5 degrees, towards the visitor's right). This trims it so he faces the camera squarely. */
+const MODEL_LEAN = 0.09;
 /** Joints added to the web version of the model. Anything missing is skipped, never assumed. */
 const LEGS = ["ThighL", "ThighR", "ShinL", "ShinR"];
 const ARM = ["UpperArmR", "ForearmR", "HandR"];
@@ -133,7 +135,9 @@ export default function HostModel({ state, framing, calm, look, entrance }: Host
     }
     const g = root.current!;
     const heading = -1.05 * Math.min(1, (1 - e) * 3.2);
-    g.rotation.y += (pose.yaw + heading - g.rotation.y) * Math.min(1, ease * (e < 1 ? 3 : 1));
+    // face the camera itself: the framings place the camera to one side of him, so turn him towards it
+    const faceCamera = Math.atan2(camera.position.x - remaining, camera.position.z) - MODEL_LEAN;
+    g.rotation.y += (pose.yaw + heading + faceCamera - g.rotation.y) * Math.min(1, ease * (e < 1 ? 3 : 1));
     g.position.x = remaining;
     // weight moves from one leg to the other with each step
     const sway = e < 1 ? 0.035 * Math.sin(phase) * stride : 0;
