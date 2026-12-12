@@ -1,4 +1,4 @@
-// Reads the current version number of every public photo and video from your Cloudinary account and writes
+// Reads the current version number of every private (authenticated) photo and video from your Cloudinary account and writes
 // src/data/cloudinary-versions.json. Run it after you add, replace or re-upload a photo or video:
 //   npm run sync-versions
 // Needs CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET in .env.local (this computer only,
@@ -24,7 +24,7 @@ for (const [resourceType, folder] of Object.entries(FOLDERS)) {
   do {
     const page = await cloudinary.api.resources({
       resource_type: resourceType,
-      type: "upload",
+      type: "authenticated",
       max_results: 500,
       ...(next ? { next_cursor: next } : {}),
     });
