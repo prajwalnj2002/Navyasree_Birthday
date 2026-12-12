@@ -23,7 +23,11 @@ export function privateMediaUrl(
     type: "authenticated",
     sign_url: true,
     version: mediaVersion(resourceType, publicId),
-    // photos are resized to the width asked for, in the format the browser prefers; videos are delivered as stored
-    transformation: options.width ? [{ width: options.width, crop: "limit", quality: options.quality ?? 75, fetch_format: "auto" }] : undefined,
+    // Photos: resize, then format, then quality, each as its own step, as Cloudinary's guidance asks
+    // (the earlier single step "c_limit,f_auto,q_75,w_1080" delivered photos at full size). Always WebP, as before.
+    // Videos are delivered as stored.
+    transformation: options.width
+      ? [{ width: options.width, crop: "limit" }, { fetch_format: "webp" }, { quality: options.quality ?? 75 }]
+      : undefined,
   });
 }
