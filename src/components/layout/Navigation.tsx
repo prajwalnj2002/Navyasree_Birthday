@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { chapters, type SceneId } from "@/data/scenes";
-import { Baby, Cake, Clapperboard, Compass, Frame, PartyPopper, Sparkles, Sprout, Star, type LucideIcon } from "lucide-react";
+import { Baby, Cake, Clapperboard, Compass, Frame, LogOut, PartyPopper, Sparkles, Sprout, Star, type LucideIcon } from "lucide-react";
 import SoundControl from "./SoundControl";
 
 export const goTo = (id: SceneId) => {
@@ -16,6 +16,9 @@ export const goTo = (id: SceneId) => {
   const cancel = () => timers.forEach(window.clearTimeout);
   ["wheel", "touchstart", "keydown", "pointerdown"].forEach((e) => window.addEventListener(e, cancel, { once: true, passive: true }));
 };
+
+/** Ends the session on the server, then returns to the sign-in page. */
+const signOut = () => { fetch("/api/logout", { method: "POST", credentials: "same-origin" }).finally(() => window.location.replace("/login")); };
 
 const ICONS: LucideIcon[] = [Sparkles, Baby, Sprout, Frame, PartyPopper, Compass, Star, Cake, Clapperboard];
 
@@ -95,6 +98,10 @@ export default function Navigation({ active, hidden }: { active: SceneId; hidden
                   );
                 })}
               </ol>
+              <button className="chapter-link mt-2" onClick={signOut}>
+                <span className="chapter-icon" aria-hidden><LogOut size={15} /></span>
+                <span className="flex-1">Sign out</span>
+              </button>
             </motion.nav>
           </>
         )}

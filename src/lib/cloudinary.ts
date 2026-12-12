@@ -1,5 +1,4 @@
 import versions from "@/data/cloudinary-versions.json";
-import { CLOUDINARY_CLOUD_NAME } from "./cloudinaryConfig";
 
 export type CloudinaryResourceType = "image" | "video";
 
@@ -28,17 +27,9 @@ export function parseMediaFile(fileName: string): { publicId: string; format: st
 }
 
 /**
- * Public, unauthenticated Cloudinary delivery URL with an explicit version segment.
- *
- * Every asset's current version is pinned in src/data/cloudinary-versions.json. A versioned URL is a new
- * CDN cache key, so it can never be answered by an old cached 404 (an unversioned URL can). An asset that is
- * not in that file falls back to "v1", the placeholder Cloudinary's own SDK uses when the version is unknown.
+ * The version number pinned for an asset in src/data/cloudinary-versions.json (undefined if it is not listed).
+ * It goes into the signed delivery URL, so a replaced photo is a new CDN cache entry and never an old one.
  */
-export function cloudinaryUrl(
-  resourceType: CloudinaryResourceType,
-  publicId: string,
-  format: string,
-): string {
-  const version = (versions as Record<string, number>)[`${resourceType}/${publicId}`];
-  return `https://res.cloudinary.com/${CLOUDINARY_CLOUD_NAME}/${resourceType}/upload/v${version ?? 1}/${publicId}.${format}`;
+export function mediaVersion(resourceType: CloudinaryResourceType, publicId: string): number | undefined {
+  return (versions as Record<string, number>)[`${resourceType}/${publicId}`];
 }
