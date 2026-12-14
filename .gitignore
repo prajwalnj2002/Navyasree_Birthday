@@ -26,3 +26,8 @@ Thumbs.db
 
 # The 1.5M-triangle original model is not used by the website (it loads navyasree-doll-web.glb)
 public/models/navyasree-doll.glb
+
+# Cloudflare build output
+.open-next/
+.wrangler/
+.dev.vars

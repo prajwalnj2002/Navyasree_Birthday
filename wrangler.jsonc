@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "navyasree-birthday-preview",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    // Run the Worker (and so the login check in src/middleware.ts) for every request, including files in public/
+    // such as the music, voice clips and 3D model. Only the built JS/CSS under /_next/static stays open.
+    "run_worker_first": ["/*", "!/_next/static/*"]
+  },
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "navyasree-birthday-preview" }
+  ],
+  "observability": { "enabled": false }
+}
